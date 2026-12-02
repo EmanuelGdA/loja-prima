@@ -1017,7 +1017,7 @@ exports.getInstitucional = (req, res) => {
       title = "Sobre a Marca";
       content = `
                 <div class="brand-story">
-                    <p>A <strong>MC</strong> nasceu há 3 anos com o propósito de criar moda que una <span style="color:#c4a47c; font-weight:bold;">elegância, conforto e versatilidade</span>.</p>
+                    <p>A <strong>MC</strong> nasceu em 2022 com o propósito de criar moda que una <span style="color:#c4a47c; font-weight:bold;">elegância, conforto e versatilidade</span>.</p>
                     
                     <p>Desde o início, nossa marca é guiada pelo cuidado em cada detalhe, desenvolvendo peças que valorizam a mulher moderna e acompanham sua rotina com leveza e estilo.</p>
 
