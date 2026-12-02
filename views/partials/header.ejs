@@ -140,12 +140,16 @@
             <summary aria-label="Buscar produtos">
                 <i class="fas fa-search" aria-hidden="true"></i>
             </summary>
-            <form action="/search" method="GET" role="search">
-                <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar produtos" required>
-                <button type="submit" aria-label="Pesquisar">
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                </button>
-            </form>
+            <div class="mobile-search-panel">
+                <form action="/search" method="GET" role="search">
+                    <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar produtos" autocomplete="off" maxlength="80" required>
+                    <button type="submit" aria-label="Pesquisar">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <p class="mobile-search-status" role="status"></p>
+                <ul class="mobile-search-results" aria-label="Sugestões de produtos" hidden></ul>
+            </div>
         </details>
 
         <!-- Ícones (Direita) -->
@@ -246,3 +250,4 @@
 <% } %>
 
 </header>
+<script src="/js/mobile-search.js" defer></script>

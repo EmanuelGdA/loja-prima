@@ -41,6 +41,8 @@ app.use(bodyParser.json());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public'))); // Pasta pública (CSS/IMG)
 
+app.get('/api/search/suggestions', shopController.getSearchSuggestions);
+
 // 4. Configurar Sessão (SALVANDO NO FIREBASE DE VERDADE)
 app.use(session({
     // --- ESTA É A PARTE QUE FALTA NO SEU ---

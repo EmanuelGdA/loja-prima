@@ -701,6 +701,62 @@ exports.getCategory = async (req, res) => {
 };
 
 // Buscar por Texto (Agora olha Título, Descrição, Categoria e Subcategoria)
+let suggestionCatalog = [];
+let suggestionCatalogExpiresAt = 0;
+let suggestionCatalogRequest;
+
+function normalizeSearchTerm(value) {
+  return typeof value === "string"
+    ? value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    : "";
+}
+
+async function getSuggestionCatalog() {
+  if (Date.now() < suggestionCatalogExpiresAt) return suggestionCatalog;
+  if (!suggestionCatalogRequest) {
+    suggestionCatalogRequest = db.collection("products")
+      .select("title", "description", "category", "subcategory", "imageUrl").get()
+      .then((snapshot) => {
+        suggestionCatalog = snapshot.docs.flatMap((doc) => {
+          const { title, description, category, subcategory, imageUrl } = doc.data();
+          if (typeof title !== "string" || !title.trim()) return [];
+          return [{
+            item: { id: doc.id, title, imageUrl: typeof imageUrl === "string" ? imageUrl : "" },
+            title: normalizeSearchTerm(title),
+            details: [description, category, subcategory].map(normalizeSearchTerm),
+          }];
+        });
+        suggestionCatalogExpiresAt = Date.now() + 60_000;
+        return suggestionCatalog;
+      })
+      .finally(() => { suggestionCatalogRequest = undefined; });
+  }
+  return suggestionCatalogRequest;
+}
+
+exports.getSearchSuggestions = async (req, res) => {
+  const query = normalizeSearchTerm(typeof req.query.q === "string" ? req.query.q.slice(0, 80) : "").trim();
+  if (query.length < 2) return res.json([]);
+
+  try {
+    const catalog = await getSuggestionCatalog();
+    const titleMatches = [];
+    const otherMatches = [];
+    for (const product of catalog) {
+      if (product.title.includes(query)) {
+        titleMatches.push(product.item);
+        if (titleMatches.length === 6) break;
+      } else if (otherMatches.length < 6 && product.details.some((field) => field.includes(query))) {
+        otherMatches.push(product.item);
+      }
+    }
+    return res.json([...titleMatches, ...otherMatches].slice(0, 6));
+  } catch (error) {
+    console.error("Erro ao carregar sugestões de busca:", error.message);
+    return res.status(503).json([]);
+  }
+};
+
 exports.getSearch = async (req, res) => {
   const query = req.query.q ? req.query.q.toLowerCase() : "";
 
