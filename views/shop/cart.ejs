@@ -277,7 +277,17 @@
             >
           </div>
 
-          <a href="/checkout" class="btn-checkout">Finalizar Compra</a>
+          <a href="/checkout" class="btn-checkout" onclick="rastrearCheckout()">Finalizar Compra</a>
+          <script>
+  function rastrearCheckout() {
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'InitiateCheckout', {
+        value: <%= cart.totalPrice %>,
+        currency: 'BRL'
+      });
+    }
+  }
+</script>
           <a href="/" class="btn-continue">Continuar Comprando</a>
         </div>
       </div>

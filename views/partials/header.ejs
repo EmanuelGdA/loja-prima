@@ -136,6 +136,18 @@
         <!-- Fundo Escuro (Overlay) - Adicione isso logo DEPOIS do </nav> -->
         <div class="menu-overlay"></div>
 
+        <details class="mobile-search" hidden>
+            <summary aria-label="Buscar produtos">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </summary>
+            <form action="/search" method="GET" role="search">
+                <input type="search" name="q" placeholder="Buscar..." aria-label="Buscar produtos" required>
+                <button type="submit" aria-label="Pesquisar">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+            </form>
+        </details>
+
         <!-- Ícones (Direita) -->
         <div class="user-actions">
             <!-- Busca -->

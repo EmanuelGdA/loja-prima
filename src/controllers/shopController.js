@@ -526,7 +526,7 @@ exports.postOrder = async (req, res) => {
         });
         
         req.session.cart = null; // Limpa a sacola
-        return res.render('shop/success', { pageTitle: 'Compra Aprovada!', path: '' });
+        return res.render('shop/success', { pageTitle: 'Compra Aprovada!', path: '', total: finalTotalPrice });
       } else {
         // Se o cartão for recusado (falta de limite, por exemplo)
         await orderRef.update({ status: 'Recusado' });

@@ -4,6 +4,18 @@
     <%- include('../partials/head.ejs') %>
 </head>
 <body>
+    <script>
+  // Avisa o Facebook que uma venda foi concluída
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Purchase', {
+      // Se você não estiver enviando a variável 'total' do controller, 
+      // o valor ficará como 0.00 apenas para não dar erro.
+      value: <%= typeof total !== 'undefined' ? total : 0.00 %>,
+      currency: 'BRL'
+    });
+  }
+</script>
+
     <%- include('../partials/header.ejs') %>
 
     <main style="text-align: center; padding: 100px 20px;">
